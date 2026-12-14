@@ -30,6 +30,17 @@ final class PhoneNumberUtilityParsingTests: XCTestCase {
         }
     }
 
+    func testNewMobileRangesFromMetadata9_0_45() throws {
+        // Jordan 07[12]x and Morocco 073x were added in libphonenumber 9.0.38+
+        let jordan = try sut.parse("0721234567", withRegion: "JO")
+        XCTAssertEqual(jordan.type, .mobile)
+        let morocco = try sut.parse("0730123456", withRegion: "MA")
+        XCTAssertEqual(morocco.type, .mobile)
+        // Existing ranges keep working
+        let jordanZain = try sut.parse("0791234567", withRegion: "JO")
+        XCTAssertEqual(jordanZain.type, .mobile)
+    }
+
     func testUSNumberNoPrefix() throws {
         let phoneNumber1 = try sut.parse("650 253 0000", withRegion: "US")
         let phoneNumberInternationalFormat1 = self.sut.format(phoneNumber1, toType: .international, withPrefix: false)

@@ -106,20 +106,20 @@
         <nationalNumberPattern>
           (?:
             [01589]\d|
-            [46]
+            [2-467]
           )\d{4}
         </nationalNumberPattern>
       </generalDesc>
       <fixedLine>
         <possibleLengths national="5"/>
         <exampleNumber>62889</exampleNumber>
-        <nationalNumberPattern>6[2-467]\d{3}</nationalNumberPattern>
+        <nationalNumberPattern>6\d{4}</nationalNumberPattern>
       </fixedLine>
       <!-- Note prefix 4 is reserved for mobile use , not currently in use -->
       <mobile>
         <possibleLengths national="5"/>
         <exampleNumber>40123</exampleNumber>
-        <nationalNumberPattern>4\d{4}</nationalNumberPattern>
+        <nationalNumberPattern>[2-47]\d{4}</nationalNumberPattern>
       </mobile>
       <!-- Omit '00' as a prefix since that's the IDD prefix. -->
       <uan>
@@ -1435,18 +1435,21 @@
         <possibleLengths national="10" localOnly="[6-8]"/>
         <exampleNumber>1123456789</exampleNumber>
         <nationalNumberPattern>
-          3(?:
-            7(?:
-              1[15]|
-              81
-            )|
-            8(?:
-              21|
-              4[16]|
-              69|
-              9[12]
-            )
-          )[46]\d{5}|
+          (?:
+            2972[245]|
+            3(?:
+              7(?:
+                1[15]|
+                81
+              )|
+              8(?:
+                21|
+                4[16]|
+                69|
+                9[12]
+              )
+            )[46]
+          )\d{5}|
           (?:
             2(?:
               2(?:
@@ -1460,7 +1463,7 @@
               )|
               47[35]|
               9(?:
-                [07]2|
+                02|
                 2[26]|
                 34|
                 46
@@ -1510,7 +1513,7 @@
           )[2-7]\d{5}|
           (?:
             (?:
-              11[1-8]|
+              11[0-8]|
               670
             )\d|
             2(?:
@@ -1719,18 +1722,21 @@
         <possibleLengths national="10,11" localOnly="[6-8]"/>
         <exampleNumber>91123456789</exampleNumber>
         <nationalNumberPattern>
-          93(?:
-            7(?:
-              1[15]|
-              81
-            )|
-            8(?:
-              21|
-              4[16]|
-              69|
-              9[12]
-            )
-          )[46]\d{5}|
+          9(?:
+            2972[245]|
+            3(?:
+              7(?:
+                1[15]|
+                81
+              )|
+              8(?:
+                21|
+                4[16]|
+                69|
+                9[12]
+              )
+            )[46]
+          )\d{5}|
           9(?:
             2(?:
               2(?:
@@ -1744,7 +1750,7 @@
               )|
               47[35]|
               9(?:
-                [07]2|
+                02|
                 2[26]|
                 34|
                 46
@@ -1795,7 +1801,7 @@
           (?:
             675\d|
             9(?:
-              11[1-8]\d|
+              11[0-8]\d|
               2(?:
                 2(?:
                   0[45]|
@@ -2579,7 +2585,10 @@
           4(?:
             79[01]|
             83[0-36-9]|
-            95[0-3]
+            9(?:
+              5[0-3]|
+              6[0-4]
+            )
           )\d{5}|
           4(?:
             [0-36]\d|
@@ -2758,7 +2767,6 @@
         <possibleLengths national="[6-10]"/>
         <exampleNumber>412345678</exampleNumber>
         <nationalNumberPattern>
-          4946\d{2,6}|
           (?:
             4[0-8]|
             50
@@ -3225,7 +3233,7 @@
          (see b/29552679). -->
     <!-- http://www.itu.int/oth/T0202000012/en -->
     <!-- http://en.wikipedia.org/wiki/Telephone_numbers_in_Bangladesh -->
-    <!-- http://www.btrc.gov.bd/national-numbering-plan -->
+    <!-- https://btrc.gov.bd/pages/static-pages -->
     <territory id="BD" countryCode="880" internationalPrefix="00" nationalPrefix="0">
       <availableFormats>
         <numberFormat pattern="(\d{2})(\d{4,6})" nationalPrefixFormattingRule="$NP$FG">
@@ -3252,8 +3260,7 @@
             )|
             6(?:
               [15]|
-              28|
-              4[14]
+              28
             )|
             7[2-589]|
             8(?:
@@ -3599,9 +3606,9 @@
         <exampleNumber>1812345678</exampleNumber>
         <nationalNumberPattern>
           (?:
-            1[13-9]\d|
-            644
-          )\d{7}|
+            1[13-9]|
+            64
+          )\d{8}|
           (?:
             3[78]|
             44|
@@ -3621,12 +3628,15 @@
         <exampleNumber>9604123456</exampleNumber>
         <nationalNumberPattern>
           96(?:
-            0[469]|
-            1[0-47]|
-            3[389]|
-            43|
+            0[1-69]|
+            1[0-479]|
+            2[278]|
+            3[13-9]|
+            4[0-47-9]|
+            54|
             6[69]|
-            7[78]
+            7[78]|
+            88
           )\d{6}
         </nationalNumberPattern>
       </voip>
@@ -3758,27 +3768,7 @@
       <fixedLine>
         <possibleLengths national="8"/>
         <exampleNumber>20491234</exampleNumber>
-        <nationalNumberPattern>
-          2(?:
-            0(?:
-              49|
-              5[23]|
-              6[5-7]|
-              9[016-9]
-            )|
-            4(?:
-              4[569]|
-              5[4-6]|
-              6[5-7]|
-              7[0179]
-            )|
-            5(?:
-              [34]\d|
-              50|
-              6[5-7]
-            )
-          )\d{4}
-        </nationalNumberPattern>
+        <nationalNumberPattern>2[045]\d{6}</nationalNumberPattern>
       </fixedLine>
       <mobile>
         <possibleLengths national="8"/>
@@ -4093,22 +4083,13 @@
     <!-- https://arcep.bj/les-ressources-en-numerotation/ -->
     <territory id="BJ" countryCode="229" internationalPrefix="00" mobileNumberPortableRegion="true">
       <availableFormats>
-        <numberFormat pattern="(\d{2})(\d{2})(\d{2})(\d{2})">
-          <leadingDigits>8</leadingDigits>
-          <format>$1 $2 $3 $4</format>
-        </numberFormat>
         <numberFormat pattern="(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})">
           <leadingDigits>0</leadingDigits>
           <format>$1 $2 $3 $4 $5</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
-        <nationalNumberPattern>
-          (?:
-            01\d|
-            8
-          )\d{7}
-        </nationalNumberPattern>
+        <nationalNumberPattern>01\d{8}</nationalNumberPattern>
       </generalDesc>
       <!-- These come from the national numbering plan, but have been widened to include other
            prefixes found in the yellow pages - specifically 21 0. -->
@@ -4131,18 +4112,6 @@
           )\d{6}
         </nationalNumberPattern>
       </mobile>
-      <voip>
-        <possibleLengths national="8"/>
-        <exampleNumber>85751234</exampleNumber>
-        <nationalNumberPattern>857[58]\d{4}</nationalNumberPattern>
-      </voip>
-      <!-- Numbers beginning with 81 are reserved for _either_ free phone or shared-cost (same cost
-           as a local-call.) We model these as UAN since we have no more detailed information. -->
-      <uan>
-        <possibleLengths national="8"/>
-        <exampleNumber>81123456</exampleNumber>
-        <nationalNumberPattern>81\d{6}</nationalNumberPattern>
-      </uan>
     </territory>
 
     <!-- St. Barthélemy (BL) -->
@@ -5003,14 +4972,11 @@
           <format>$1 $2</format>
         </numberFormat>
         <numberFormat pattern="(\d{3})(\d{4})">
-          <leadingDigits>
-            [24-6]|
-            3[15-9]
-          </leadingDigits>
+          <leadingDigits>[2-6]</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
         <numberFormat pattern="(\d{2})(\d{3})(\d{3})">
-          <leadingDigits>[37]</leadingDigits>
+          <leadingDigits>7</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
         <numberFormat pattern="(\d{4})(\d{3})(\d{3})">
@@ -5024,17 +4990,15 @@
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
+          90\d{5}|
           (?:
             0800|
+            [2-6]|
             (?:
-              [37]|
+              7|
               800
             )\d
-          )\d{6}|
-          (?:
-            [2-6]\d|
-            90
-          )\d{5}
+          )\d{6}
         </nationalNumberPattern>
       </generalDesc>
       <!-- Number range 373 is been supported based on user report and online evidence. -->
@@ -5044,33 +5008,36 @@
         <nationalNumberPattern>
           (?:
             2(?:
-              4[0-48]|
-              6[0-24]|
-              9[0578]
+              1[01]|
+              31|
+              [469]\d|
+              5[0-2]|
+              7[5-7]|
+              89
             )|
             3(?:
-              1[0-35-9]|
-              55|
-              [69]\d|
-              7[013]|
-              81
+              [15-79]\d|
+              2[1-5]|
+              45|
+              8[0-5]
             )|
             4(?:
-              6[03]|
-              7[1267]|
-              9[0-5]
+              [38]0|
+              42|
+              51|
+              [679]\d
             )|
             5(?:
-              3[03489]|
-              4[0489]|
-              7[1-47]|
-              88|
-              9[0-49]
+              [056][01]|
+              1[23]|
+              2[034]|
+              [347-9]\d
             )|
             6(?:
-              2[1-35]|
-              5[149]|
-              8[013467]
+              0[01]|
+              [258]\d|
+              [34]0|
+              6[03]
             )
           )\d{4}
         </nationalNumberPattern>
@@ -5081,13 +5048,21 @@
         <possibleLengths national="8"/>
         <exampleNumber>71123456</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            321|
-            7(?:
-              [1-8]\d|
-              9[03]
+          7(?:
+            [1-8]\d{3}|
+            9(?:
+              (?:
+                [03]\d|
+                2[0-7]
+              )\d|
+              1(?:
+                0[13-9]|
+                1[0-35-9]|
+                2\d|
+                3[0-8]
+              )
             )
-          )\d{5}
+          )\d{3}
         </nationalNumberPattern>
       </mobile>
       <!-- BOCRA (official authority) and many Government websites mention 0800 XXX XXX range. -->
@@ -5106,19 +5081,6 @@
         <exampleNumber>9012345</exampleNumber>
         <nationalNumberPattern>90\d{5}</nationalNumberPattern>
       </premiumRate>
-      <voip>
-        <possibleLengths national="8"/>
-        <exampleNumber>79101234</exampleNumber>
-        <nationalNumberPattern>
-          79(?:
-            1(?:
-              [0-2]\d|
-              3[0-8]
-            )|
-            2[0-7]\d
-          )\d{3}
-        </nationalNumberPattern>
-      </voip>
     </territory>
 
     <!-- Belarus (BY) -->
@@ -5408,7 +5370,7 @@
               [23]6|
               [48]9|
               5[07]|
-              63
+              [67]3
             )|
             3(?:
               06|
@@ -5469,7 +5431,7 @@
               [23]6|
               [48]9|
               5[07]|
-              63
+              [67]3
             )|
             3(?:
               06|
@@ -5677,7 +5639,10 @@
           4(?:
             79[01]|
             83[0-36-9]|
-            95[0-3]
+            9(?:
+              5[0-3]|
+              6[0-4]
+            )
           )\d{5}|
           4(?:
             [0-36]\d|
@@ -5801,7 +5766,7 @@
         <nationalNumberPattern>
           88\d{5}|
           (?:
-            8[0-69]|
+            8[0-79]|
             9[016-9]
           )\d{7}
         </nationalNumberPattern>
@@ -6220,11 +6185,10 @@
                   50
                 )\d|
                 3(?:
-                  [034679]\d|
+                  [0346-9]\d|
                   1[0-35-9]|
                   2[1-9]|
-                  5[0-24-9]|
-                  8[0-389]
+                  5[0-24-9]
                 )|
                 600
               )|
@@ -6298,11 +6262,10 @@
                   50
                 )\d|
                 3(?:
-                  [034679]\d|
+                  [0346-9]\d|
                   1[0-35-9]|
                   2[1-9]|
-                  5[0-24-9]|
-                  8[0-389]
+                  5[0-24-9]
                 )|
                 600
               )|
@@ -6424,7 +6387,7 @@
             24[23]|
             6(?:
               [25-9]\d|
-              4[01]
+              4[0-2]
             )
           )\d{6}
         </nationalNumberPattern>
@@ -6481,35 +6444,18 @@
           <intlFormat>NA</intlFormat>
         </numberFormat>
         <numberFormat pattern="(\d{5,6})">
-          <leadingDigits>
-            1(?:
-              0|
-              23
-            )|
-            781|
-            [1-9]12
-          </leadingDigits>
-          <leadingDigits>
-            1(?:
-              0|
-              23
-            )|
-            7812|
-            [1-9]123
-          </leadingDigits>
-          <leadingDigits>
-            1(?:
-              0|
-              23(?:
-                [0-8]|
-                9[0-46-9]
-              )
-            )|
-            78123|
-            [1-9]123
-          </leadingDigits>
+          <leadingDigits>[1-9]12</leadingDigits>
+          <leadingDigits>[1-9]123</leadingDigits>
           <format>$1</format>
           <intlFormat>NA</intlFormat>
+        </numberFormat>
+        <!-- 7 digit prefix 10100 -->
+        <numberFormat pattern="(\d{2})(\d{5})" nationalPrefixFormattingRule="$NP$FG"
+                      carrierCodeFormattingRule="$CC $FG">
+          <leadingDigits>101</leadingDigits>
+          <leadingDigits>1010</leadingDigits>
+          <leadingDigits>10100</leadingDigits>
+          <format>$1 $2</format>
         </numberFormat>
         <!-- 100xx and 9[56]xxx(x) numbers with two-digit area codes. -->
         <numberFormat pattern="(\d{2})(\d{5,6})" nationalPrefixFormattingRule="$NP$FG"
@@ -6520,14 +6466,15 @@
               2[0-57-9]
             )[19]|
             3(?:
-              [157]|
+              [15]|
               35|
               49|
               9[1-68]
             )|
             4(?:
-              1[124-9]|
+              1[125-9]|
               2[179]|
+              [35][1-9]|
               6[47-9]|
               7|
               8[23]
@@ -6537,10 +6484,11 @@
               2[37]|
               4[36]|
               6[1-46]|
-              80
+              80|
+              9[1-9]
             )|
             6(?:
-              3[1-5]|
+              3[1-35]|
               6[0238]|
               9[12]
             )|
@@ -6553,10 +6501,10 @@
               6[023689]
             )|
             8(?:
-              07|
               1[236-8]|
               2[5-7]|
               [37]|
+              5[14-9]|
               8[36-8]|
               9[1-8]
             )|
@@ -6566,33 +6514,29 @@
               3|
               4[13]|
               5[1-5]|
-              7[0-79]|
               9[0-35-9]
             )|
-            (?:
-              4[35]|
-              59|
-              85
-            )[1-9]
+            [39]7[0-79]
           </leadingDigits>
           <leadingDigits>
-            (?:
-              10|
-              2[0-57-9]
-            )(?:
+            10(?:
+              12|
+              9[56]
+            )|
+            2[0-57-9](?:
               1[02]|
               9[56]
             )|
-            8078|
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                1[124-9]|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
@@ -6608,7 +6552,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -6624,7 +6568,7 @@
                 1[236-8]|
                 2[5-7]|
                 [37]\d|
-                5[1-9]|
+                5[14-9]|
                 8[36-8]|
                 9[1-8]
               )|
@@ -6641,10 +6585,7 @@
           </leadingDigits>
           <leadingDigits>
             10(?:
-              1(?:
-                0|
-                23
-              )|
+              123|
               9[56]
             )|
             2[0-57-9](?:
@@ -6654,16 +6595,16 @@
               )|
               9[56]
             )|
-            80781|
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                1[124-9]|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
@@ -6679,7 +6620,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -6695,7 +6636,7 @@
                 1[236-8]|
                 2[5-7]|
                 [37]\d|
-                5[1-9]|
+                5[14-9]|
                 8[36-8]|
                 9[1-8]
               )|
@@ -6712,10 +6653,7 @@
           </leadingDigits>
           <leadingDigits>
             10(?:
-              1(?:
-                0|
-                23
-              )|
+              123|
               9[56]
             )|
             2[0-57-9](?:
@@ -6725,86 +6663,16 @@
               )|
               9[56]
             )|
-            807812|
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
-                9[1-68]
-              )|
-              4(?:
-                1[124-9]|
-                2[179]|
-                [35][1-9]|
-                6[47-9]|
-                7\d|
-                8[23]
-              )|
-              5(?:
-                [1357]\d|
-                2[37]|
-                4[36]|
-                6[1-46]|
-                80|
-                9[1-9]
-              )|
-              6(?:
-                3[1-5]|
-                6[0238]|
-                9[12]
-              )|
-              7(?:
-                01|
-                [1579]\d|
-                2[248]|
-                3[014-9]|
-                4[3-6]|
-                6[023689]
-              )|
-              8(?:
-                1[236-8]|
-                2[5-7]|
-                [37]\d|
-                5[1-9]|
-                8[36-8]|
-                9[1-8]
-              )|
-              9(?:
-                0[1-3689]|
-                1[1-79]|
-                3\d|
-                4[13]|
-                5[1-5]|
                 7[0-79]|
-                9[0-35-9]
-              )
-            )123
-          </leadingDigits>
-          <leadingDigits>
-            10(?:
-              1(?:
-                0|
-                23
-              )|
-              9[56]
-            )|
-            2[0-57-9](?:
-              1(?:
-                00|
-                23
-              )|
-              9[56]
-            )|
-            (?:
-              3(?:
-                [157]\d|
-                35|
-                49|
                 9[1-68]
               )|
               4(?:
-                1[124-9]|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
@@ -6820,7 +6688,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -6833,11 +6701,10 @@
                 6[023689]
               )|
               8(?:
-                078|
                 1[236-8]|
                 2[5-7]|
                 [37]\d|
-                5[1-9]|
+                5[14-9]|
                 8[36-8]|
                 9[1-8]
               )|
@@ -6869,64 +6736,35 @@
             )
           </leadingDigits>
           <leadingDigits>
-            1(?:
-              0(?:
-                [02-8]|
-                1(?:
-                  [013-9]|
-                  2[0-24-9]
-                )|
-                9[0-47-9]
+            1[1-9]|
+            26|
+            [3-9]|
+            (?:
+              10|
+              2[0-57-9]
+            )(?:
+              [02-8]|
+              1(?:
+                0[1-9]|
+                [13-9]|
+                2[0-24-9]
               )|
-              [1-9]
-            )|
-            2(?:
-              [0-57-9](?:
-                [02-8]|
-                1(?:
-                  0[1-9]|
-                  [13-9]|
-                  2[0-24-9]
-                )|
-                9[0-47-9]
-              )|
-              6
-            )|
-            [3-9]
+              9[0-47-9]
+            )
           </leadingDigits>
           <leadingDigits>
-            1(?:
-              0(?:
-                [02-8]|
-                1(?:
-                  [013-9]|
-                  2[0-24-9]
-                )|
-                9[0-47-9]
-              )|
-              [1-9]
-            )|
-            2(?:
-              [0-57-9](?:
-                [02-8]|
-                1(?:
-                  0[1-9]|
-                  [13-9]|
-                  2[0-24-9]
-                )|
-                9[0-47-9]
-              )|
-              6
-            )|
+            1[1-9]|
+            26|
             3(?:
               [0268]|
               3[0-46-9]|
               4[0-8]|
+              78|
               9[079]
             )|
             4(?:
               [049]|
-              1[03]|
+              1[034]|
               2[02-68]|
               [35]0|
               6[0-356]|
@@ -6942,7 +6780,7 @@
             )|
             6(?:
               [0-24578]|
-              3[06-9]|
+              3[046-9]|
               6[14-79]|
               9[03-9]
             )|
@@ -6958,7 +6796,7 @@
               [046]|
               1[01459]|
               2[0-489]|
-              50|
+              5[023]|
               8[0-2459]|
               9[09]
             )|
@@ -6972,156 +6810,27 @@
               94
             )|
             (?:
-              3(?:
-                [157]\d|
-                35|
-                49|
-                9[1-68]
-              )|
-              4(?:
-                1[124-9]|
-                2[179]|
-                [35][1-9]|
-                6[47-9]|
-                7\d|
-                8[23]
-              )|
-              5(?:
-                [1357]\d|
-                2[37]|
-                4[36]|
-                6[1-46]|
-                80|
-                9[1-9]
-              )|
-              6(?:
-                3[1-5]|
-                6[0238]|
-                9[12]
-              )|
-              7(?:
-                01|
-                [1579]\d|
-                2[248]|
-                3[014-9]|
-                4[3-6]|
-                6[023689]
-              )|
-              8(?:
-                1[236-8]|
-                2[5-7]|
-                [37]\d|
-                5[1-9]|
-                8[36-8]|
-                9[1-8]
-              )|
-              9(?:
-                0[1-3689]|
-                1[1-79]|
-                3\d|
-                4[13]|
-                5[1-5]|
-                7[0-79]|
-                9[0-35-9]
-              )
+              10|
+              2[0-57-9]
             )(?:
-              [02-9]|
+              [02-8]|
               1(?:
-                [013-9]|
+                0[1-9]|
+                [13-9]|
                 2[0-24-9]
-              )
-            )
-          </leadingDigits>
-          <leadingDigits>
-            1(?:
-              0(?:
-                [02-8]|
-                1(?:
-                  [013-9]|
-                  2[0-24-9]
-                )|
-                9[0-47-9]
               )|
-              [1-9]
-            )|
-            2(?:
-              [0-57-9](?:
-                [02-8]|
-                1(?:
-                  0[1-9]|
-                  [13-9]|
-                  2[0-24-9]
-                )|
-                9[0-47-9]
-              )|
-              6
-            )|
-            3(?:
-              [0268]|
-              3[0-46-9]|
-              4[0-8]|
-              9[079]
-            )|
-            4(?:
-              [049]|
-              1[03]|
-              2[02-68]|
-              [35]0|
-              6[0-356]|
-              8[014-9]
-            )|
-            5(?:
-              0|
-              2[0-24-689]|
-              4[0-2457-9]|
-              6[057-9]|
-              8[1-9]|
-              90
-            )|
-            6(?:
-              [0-24578]|
-              3[06-9]|
-              6[14-79]|
-              9[03-9]
-            )|
-            7(?:
-              0[02-9]|
-              2[0135-79]|
-              3[23]|
-              4[0-27-9]|
-              6[1457]|
-              8
-            )|
-            8(?:
-              0(?:
-                [0-689]|
-                7[0-79]
-              )|
-              1[01459]|
-              2[0-489]|
-              [46]|
-              50|
-              8[0-2459]|
-              9[09]
-            )|
-            9(?:
-              0[0457]|
-              1[08]|
-              [268]|
-              4[024-9]|
-              5[06-9]|
-              78|
-              94
+              9[0-47-9]
             )|
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                1[124-9]|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
@@ -7137,7 +6846,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -7150,11 +6859,10 @@
                 6[023689]
               )|
               8(?:
-                078|
                 1[236-8]|
                 2[5-7]|
                 [37]\d|
-                5[1-9]|
+                5[14-9]|
                 8[36-8]|
                 9[1-8]
               )|
@@ -7177,6 +6885,12 @@
           </leadingDigits>
           <format>$1 $2</format>
           <intlFormat>NA</intlFormat>
+        </numberFormat>
+        <!-- 8 digit 1010 number -->
+        <numberFormat pattern="(\d{4})(\d{4})" carrierCodeFormattingRule="$CC $FG">
+          <leadingDigits>101</leadingDigits>
+          <leadingDigits>1010</leadingDigits>
+          <format>$1 $2</format>
         </numberFormat>
         <!-- 8-digit premium rate numbers. -->
         <numberFormat pattern="(\d{4})(\d{4})">
@@ -7184,20 +6898,36 @@
           <format>$1 $2</format>
           <intlFormat>NA</intlFormat>
         </numberFormat>
+        <!-- 8 digit short number -->
+        <numberFormat pattern="(\d{8,9})">
+          <leadingDigits>106</leadingDigits>
+          <leadingDigits>106[23689]</leadingDigits>
+          <leadingDigits>
+            106(?:
+              [268]|
+              [39][0-49]
+            )
+          </leadingDigits>
+          <format>$1</format>
+          <intlFormat>NA</intlFormat>
+        </numberFormat>
         <!-- 100xx and 9[56]xxx(x) numbers with three-digit area codes. -->
         <numberFormat pattern="(\d{3})(\d{5,6})" nationalPrefixFormattingRule="$NP$FG"
                       carrierCodeFormattingRule="$CC $FG">
           <leadingDigits>
             3(?:
-              [157]|
+              [15]|
               35|
               49|
+              7[0-79]|
               9[1-68]
             )|
             4(?:
-              [17]|
+              1[125-9]|
               2[179]|
+              [35][1-9]|
               6[47-9]|
+              7|
               8[23]
             )|
             5(?:
@@ -7205,10 +6935,11 @@
               2[37]|
               4[36]|
               6[1-46]|
-              80
+              80|
+              9[1-9]
             )|
             6(?:
-              3[1-5]|
+              3[1-35]|
               6[0238]|
               9[12]
             )|
@@ -7224,6 +6955,7 @@
               1[236-8]|
               2[5-7]|
               [37]|
+              5[14-9]|
               8[36-8]|
               9[1-8]
             )|
@@ -7233,26 +6965,23 @@
               [379]|
               4[13]|
               5[1-5]
-            )|
-            (?:
-              4[35]|
-              59|
-              85
-            )[1-9]
+            )
           </leadingDigits>
           <leadingDigits>
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                [17]\d|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
+                7\d|
                 8[23]
               )|
               5(?:
@@ -7264,7 +6993,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -7280,7 +7009,7 @@
                 1[236-8]|
                 2[5-7]|
                 [37]\d|
-                5[1-9]|
+                5[14-9]|
                 8[36-8]|
                 9[1-8]
               )|
@@ -7294,22 +7023,20 @@
             )[19]
           </leadingDigits>
           <leadingDigits>
-            85[23](?:
-              10|
-              95
-            )|
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                [17]\d|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
+                7\d|
                 8[23]
               )|
               5(?:
@@ -7321,7 +7048,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -7354,22 +7081,20 @@
             )
           </leadingDigits>
           <leadingDigits>
-            85[23](?:
-              100|
-              95
-            )|
             (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                [17]\d|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
+                7\d|
                 8[23]
               )|
               5(?:
@@ -7381,7 +7106,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -7420,8 +7145,9 @@
           <leadingDigits>
             1(?:
               0(?:
-                [02-8]|
+                [02-578]|
                 1[1-9]|
+                6[013-579]|
                 9[0-47-9]
               )|
               [1-9]
@@ -7438,8 +7164,12 @@
           <leadingDigits>
             1(?:
               0(?:
-                [02-8]|
+                [02-578]|
                 1[1-9]|
+                6(?:
+                  [01457]|
+                  [39][5-8]
+                )|
                 9[0-47-9]
               )|
               [1-9]
@@ -7447,11 +7177,14 @@
             26|
             3(?:
               [0268]|
+              3[0-46-9]|
               4[0-8]|
+              78|
               9[079]
             )|
             4(?:
               [049]|
+              1[034]|
               2[02-68]|
               [35]0|
               6[0-356]|
@@ -7467,7 +7200,7 @@
             )|
             6(?:
               [0-24578]|
-              3[06-9]|
+              3[046-9]|
               6[14-79]|
               9[03-9]
             )|
@@ -7483,10 +7216,7 @@
               [046]|
               1[01459]|
               2[0-489]|
-              5(?:
-                0|
-                [23][0-8]
-              )|
+              5[023]|
               8[0-2459]|
               9[09]
             )|
@@ -7498,22 +7228,20 @@
               5[06-9]
             )|
             (?:
-              33|
-              85[23]9
-            )[0-46-9]|
-            (?:
               2[0-57-9]|
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                [17]\d|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
+                7\d|
                 8[23]
               )|
               5(?:
@@ -7525,7 +7253,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -7559,21 +7287,34 @@
           </leadingDigits>
           <leadingDigits>
             1(?:
-              0[02-8]|
+              0(?:
+                [02-578]|
+                1[1-9]|
+                6(?:
+                  [01457]|
+                  [39][5-8]
+                )|
+                9[0-47-9]
+              )|
               [1-9]
             )|
             2(?:
-              [0-57-9][0-8]|
+              [0-57-9](?:
+                [0-8]|
+                9[0-47-9]
+              )|
               6
             )|
             3(?:
               [0268]|
               3[0-46-9]|
               4[0-8]|
+              78|
               9[079]
             )|
             4(?:
               [049]|
+              1[034]|
               2[02-68]|
               [35]0|
               6[0-356]|
@@ -7584,11 +7325,12 @@
               2[0-24-689]|
               4[0-2457-9]|
               6[057-9]|
+              8[1-9]|
               90
             )|
             6(?:
               [0-24578]|
-              3[06-9]|
+              3[046-9]|
               6[14-79]|
               9[03-9]
             )|
@@ -7604,14 +7346,7 @@
               [046]|
               1[01459]|
               2[0-489]|
-              5(?:
-                0|
-                [23](?:
-                  [02-8]|
-                  1[1-9]|
-                  9[0-46-9]
-                )
-              )|
+              5[023]|
               8[0-2459]|
               9[09]
             )|
@@ -7623,26 +7358,19 @@
               5[06-9]
             )|
             (?:
-              10|
-              2[0-57-9]
-            )9[0-47-9]|
-            (?:
-              101|
-              58|
-              85[23]10
-            )[1-9]|
-            (?:
               3(?:
-                [157]\d|
+                [15]\d|
                 35|
                 49|
+                7[0-79]|
                 9[1-68]
               )|
               4(?:
-                [17]\d|
+                1[125-9]|
                 2[179]|
                 [35][1-9]|
                 6[47-9]|
+                7\d|
                 8[23]
               )|
               5(?:
@@ -7654,7 +7382,7 @@
                 9[1-9]
               )|
               6(?:
-                3[1-5]|
+                3[1-35]|
                 6[0238]|
                 9[12]
               )|
@@ -7695,12 +7423,7 @@
         </numberFormat>
         <!-- 10 digit toll free or shared cost range -->
         <numberFormat pattern="(\d{3})(\d{3})(\d{4})">
-          <leadingDigits>
-            (?:
-              4|
-              80
-            )0
-          </leadingDigits>
+          <leadingDigits>[48]0</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
         <!-- 10 digit fixed line range -->
@@ -7744,9 +7467,10 @@
           <leadingDigits>
             3(?:
               [3-59]|
-              7[02-68]
+              7[02-6]
             )|
             4(?:
+              1[25-9]|
               [26-8]|
               3[3-9]|
               5[2-9]
@@ -7773,7 +7497,7 @@
               5[1-5]
             )|
             (?:
-              [34]1|
+              31|
               55|
               79|
               87
@@ -7787,13 +7511,6 @@
           <format>$1 $2</format>
         </numberFormat>
         <!-- 11 digit fixed line range -->
-        <numberFormat pattern="(\d{4})(\d{3})(\d{4})" nationalPrefixFormattingRule="$NP$FG"
-                      nationalPrefixOptionalWhenFormatting="true"
-                      carrierCodeFormattingRule="$CC $FG">
-          <leadingDigits>80</leadingDigits>
-          <format>$1 $2 $3</format>
-        </numberFormat>
-        <!-- 11 digit fixed line range -->
         <numberFormat pattern="(\d{3})(\d{4})(\d{4})" nationalPrefixFormattingRule="$NP$FG"
                       nationalPrefixOptionalWhenFormatting="true"
                       carrierCodeFormattingRule="$CC $FG">
@@ -7804,6 +7521,12 @@
         <numberFormat pattern="(\d{3})(\d{4})(\d{4})" carrierCodeFormattingRule="$CC $FG">
           <leadingDigits>1[3-9]</leadingDigits>
           <format>$1 $2 $3</format>
+        </numberFormat>
+        <!-- 11-12 digit short number -->
+        <numberFormat pattern="(\d{11,12})">
+          <leadingDigits>106</leadingDigits>
+          <format>$1</format>
+          <intlFormat>NA</intlFormat>
         </numberFormat>
         <!-- 12 digit toll free range -->
         <numberFormat pattern="(\d{2})(\d{3})(\d{3})(\d{4})" nationalPrefixFormattingRule="$NP$FG"
@@ -7876,15 +7599,16 @@
                 [2-79]\d\d
               )
             )|
-            (?:
-              41[03]|
-              8078|
-              9(?:
-                78|
-                94
-              )
+            9(?:
+              78|
+              94
             )\d\d
           )\d{5}|
+          (?:
+            43[35]|
+            754|
+            851
+          )\d{7,8}|
           (?:
             10|
             2[0-57-9]
@@ -7896,22 +7620,6 @@
             95\d{3,4}
           )|
           (?:
-            41[03]|
-            9(?:
-              78|
-              94
-            )
-          )(?:
-            100\d\d|
-            95\d{3,4}
-          )|
-          8078123|
-          (?:
-            43[35]|
-            754|
-            851
-          )\d{7,8}|
-          (?:
             43[35]|
             754|
             851
@@ -7920,6 +7628,13 @@
               00\d|
               23
             )\d|
+            95\d{3,4}
+          )|
+          9(?:
+            78|
+            94
+          )(?:
+            100\d\d|
             95\d{3,4}
           )|
           (?:
@@ -7980,11 +7695,11 @@
               35|
               49|
               5\d|
-              7[02-68]|
+              7[02-6]|
               9[1-68]
             )|
             4(?:
-              1[24-9]|
+              1[25-9]|
               2[179]|
               3[46-9]|
               5[2-9]|
@@ -8002,7 +7717,7 @@
               9[2-46-9]
             )|
             6(?:
-              3[1-5]|
+              3[1-35]|
               6[0238]|
               9[12]
             )|
@@ -8020,7 +7735,7 @@
               1[236-8]|
               2[5-7]|
               3\d|
-              5[2-9]|
+              5[4-9]|
               7[02-9]|
               8[36-8]|
               9[1-7]
@@ -8067,7 +7782,10 @@
         <possibleLengths national="11"/>
         <exampleNumber>13123456789</exampleNumber>
         <nationalNumberPattern>
-          1740[0-5]\d{6}|
+          1(?:
+            610\d|
+            740[0-5]
+          )\d{6}|
           1(?:
             [38]\d|
             4[57]|
@@ -8117,16 +7835,18 @@
           (?:
             2[0-57-9]|
             3(?:
-              [157]\d|
+              [15]\d|
               35|
               49|
+              7[0-79]|
               9[1-68]
             )|
             4(?:
-              [17]\d|
+              1[125-9]|
               2[179]|
               [35][1-9]|
               6[47-9]|
+              7\d|
               8[23]
             )|
             5(?:
@@ -8138,7 +7858,7 @@
               9[1-9]
             )|
             6(?:
-              3[1-5]|
+              3[1-35]|
               6[0238]|
               9[12]
             )|
@@ -8192,7 +7912,7 @@
         <numberFormat pattern="(\d{3})(\d{7})" carrierCodeFormattingRule="$NP$CC $FG">
           <leadingDigits>
             3[0-357]|
-            9[14]
+            94
           </leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
@@ -8248,26 +7968,21 @@
           )\d{4}|
           (?:
             3(?:
-              (?:
-                0[0-5]|
-                1\d|
-                5[01]|
-                70
-              )\d|
-              2(?:
-                [0-3]\d|
-                4[1-9]
-              )|
+              24[1-9]|
               3(?:
                 00|
                 3[0-24-9]
               )
             )|
-            9(?:
-              101|
-              408
-            )
-          )\d{6}
+            9408
+          )\d{6}|
+          3(?:
+            0[0-5]|
+            1\d|
+            2[0-3]|
+            5[01]|
+            70
+          )\d{7}
         </nationalNumberPattern>
       </mobile>
       <tollFree>
@@ -8294,7 +8009,7 @@
     <!-- http://www.itu.int/oth/T0202000030/en -->
     <!-- http://en.wikipedia.org/wiki/Telephone_numbers_in_Costa_Rica -->
     <territory id="CR" countryCode="506" internationalPrefix="00"
-               nationalPrefixForParsing="(19(?:0[0-2468]|1[09]|20|66|77|99))">
+               nationalPrefixForParsing="(19(?:0[01589]|1[129]|20|5[45]|6[56]|75|88|99))">
       <availableFormats>
         <numberFormat pattern="(\d{4})(\d{4})" carrierCodeFormattingRule="$CC $FG">
           <leadingDigits>
@@ -8326,11 +8041,14 @@
         <possibleLengths national="8"/>
         <exampleNumber>22123456</exampleNumber>
         <nationalNumberPattern>
-          210[7-9]\d{4}|
           2(?:
-            [024-7]\d|
-            1[1-9]
-          )\d{5}
+            010|
+            1(?:
+              0[7-9]|
+              [1-9]\d
+            )|
+            [24-7]\d\d
+          )\d{4}
         </nationalNumberPattern>
       </fixedLine>
       <mobile>
@@ -8368,7 +8086,10 @@
         <exampleNumber>40001234</exampleNumber>
         <nationalNumberPattern>
           (?:
-            210[0-6]|
+            2(?:
+              00[0-3]|
+              10[0-6]
+            )|
             4\d{3}|
             5100
           )\d{4}
@@ -8499,7 +8220,7 @@
         <nationalNumberPattern>
           (?:
             36|
-            5[1-389]|
+            5[1-37-9]|
             9\d
           )\d{5}
         </nationalNumberPattern>
@@ -8684,7 +8405,10 @@
           4(?:
             79[01]|
             83[0-36-9]|
-            95[0-3]
+            9(?:
+              5[0-3]|
+              6[0-4]
+            )
           )\d{5}|
           4(?:
             [0-36]\d|
@@ -9154,11 +8878,12 @@
              with 5 leading digits (as opposed to the 4.7 format).
              These are all in the ranges 150, 155, 156 and 158. -->
         <numberFormat pattern="(\d{5})(\d{6})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>15[03568]</leadingDigits>
+          <leadingDigits>15[03-68]</leadingDigits>
           <leadingDigits>
             15(?:
               [0568]|
-              3[13]
+              3[13]|
+              41
             )
           </leadingDigits>
           <format>$1 $2</format>
@@ -9330,7 +9055,8 @@
             3(?:
               10|
               33
-            )
+            )|
+            410
           )\d{6}
         </nationalNumberPattern>
       </mobile>
@@ -9499,7 +9225,6 @@
               4[13]|
               5[1-58]|
               6[1347-9]|
-              7\d|
               8[1-8]|
               9[1-79]
             )|
@@ -9549,7 +9274,6 @@
         <nationalNumberPattern>
           (?:
             2[6-8]|
-            37|
             6[78]|
             96
           )\d{6}|
@@ -9709,7 +9433,13 @@
         <exampleNumber>8092345678</exampleNumber>
         <nationalNumberPattern>
           8(?:
-            [04]9[2-9]\d\d|
+            09(?:
+              2(?:
+                0[13-9]|
+                [1-9]\d
+              )|
+              [3-9]\d\d
+            )|
             29(?:
               2(?:
                 [0-59]\d|
@@ -9755,24 +9485,40 @@
                 8[57-9]|
                 9[02-9]
               )
-            )
+            )|
+            49[2-9]\d\d
           )\d{4}
         </nationalNumberPattern>
       </fixedLine>
       <mobile>
         <possibleLengths national="10" localOnly="7"/>
         <exampleNumber>8092345678</exampleNumber>
-        <nationalNumberPattern>8[024]9[2-9]\d{6}</nationalNumberPattern>
+        <nationalNumberPattern>
+          8092(?:
+            0[13-9]|
+            [1-9]\d
+          )\d{4}|
+          8(?:
+            09[3-9]|
+            [24]9[2-9]
+          )\d{6}
+        </nationalNumberPattern>
       </mobile>
       <tollFree>
         <possibleLengths national="10"/>
         <exampleNumber>8002123456</exampleNumber>
         <nationalNumberPattern>
-          800(?:
-            14|
-            [2-9]\d
-          )\d{5}|
-          8[024]9[01]\d{6}|
+          80(?:
+            014\d|
+            920[02]
+          )\d{4}|
+          8(?:
+            0(?:
+              0[2-9]|
+              9[01]
+            )|
+            [24]9[01]
+          )\d{6}|
           8(?:
             33|
             44|
@@ -9835,7 +9581,8 @@
 
     <!-- Algeria (DZ) -->
     <!-- http://www.itu.int/oth/T0202000003/en -->
-    <!-- http://www.arpt.dz -->
+    <!-- ARPT has transformed into ARPCE -->
+    <!-- https://www.arpce.dz/en/service/num -->
     <territory id="DZ" countryCode="213" internationalPrefix="00" nationalPrefix="0">
       <availableFormats>
         <!-- Formatting from http://www.pagesjaunes-dz.com. -->
@@ -9867,11 +9614,10 @@
         <possibleLengths national="8,9"/>
         <exampleNumber>12345678</exampleNumber>
         <nationalNumberPattern>
-          9619\d{5}|
           (?:
-            [1-3]\d|
-            4[013-689]
-          )\d{6}
+            [1-4]\d\d|
+            9619
+          )\d{5}
         </nationalNumberPattern>
       </fixedLine>
       <!-- Adding 65 and 78 from numbers found online. Also, prefix 670 is added since the carrier
@@ -9884,7 +9630,7 @@
         <nationalNumberPattern>
           5(?:
             4[0-29]|
-            6[0-3]
+            6[0-5]
           )\d{6}|
           (?:
             55|
@@ -9965,7 +9711,7 @@
         <nationalNumberPattern>
           964[0-2]\d{5}|
           9(?:
-            39|
+            3[0-29]|
             [57][89]|
             6[0-36-9]|
             [89]\d
@@ -9997,6 +9743,7 @@
             4[3-8]|
             5(?:
               [0-2]|
+              4[67]|
               5[0-478]|
               6[45]
             )|
@@ -10012,6 +9759,7 @@
                 [0-8]|
                 95
               )|
+              4[67]0|
               5[0-478]|
               6(?:
                 4[0-4]|
@@ -10107,10 +9855,7 @@
                     00|
                     4\d
                   )|
-                  (?:
-                    19|
-                    [2-7]\d
-                  )\d
+                  [1-7]\d\d
                 )|
                 (?:
                   (?:
@@ -10139,6 +9884,7 @@
               [0-8]\d|
               95
             )|
+            4[67]0|
             6(?:
               4[0-4]|
               5[1-589]
@@ -10279,6 +10025,7 @@
             7(?:
               [016-8]\d|
               2[0-8]|
+              3[01]|
               5[0-5]
             )
           )\d{6}
@@ -10359,6 +10106,7 @@
         <!-- 4-digit shortcodes which would otherwise be formatted as 'XXX X' -->
         <numberFormat pattern="(\d{4})">
           <leadingDigits>905</leadingDigits>
+          <leadingDigits>905[124578]</leadingDigits>
           <format>$1</format>
           <intlFormat>NA</intlFormat>
         </numberFormat>
@@ -10374,12 +10122,18 @@
           <format>$1 $2 $3</format>
         </numberFormat>
         <numberFormat pattern="(\d{3})(\d{2})(\d{2})(\d{2})">
-          <leadingDigits>[5-9]</leadingDigits>
+          <leadingDigits>[4-9]</leadingDigits>
           <format>$1 $2 $3 $4</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
-        <nationalNumberPattern>[5-9]\d{8}</nationalNumberPattern>
+        <nationalNumberPattern>
+          400\d{6}|
+          (?:
+            51|
+            [6-9]\d
+          )\d{7}
+        </nationalNumberPattern>
       </generalDesc>
       <!-- The pattern is complex because the Lleida Networks mobile ranges are inside the
            fixed-line ranges. As per official announcement, 919 prefix is assigned to
@@ -10404,6 +10158,7 @@
             )
           )\d{4}|
           (?:
+            400|
             8(?:
               [1356]\d|
               [28][0-8]|
@@ -10424,17 +10179,13 @@
         <possibleLengths national="9"/>
         <exampleNumber>612345678</exampleNumber>
         <nationalNumberPattern>
-          96906(?:
-            09|
-            10
-          )\d\d|
-          (?:
-            590(?:
-              10[0-2]|
-              600
+          9(?:
+            6906(?:
+              09|
+              10
             )|
-            97390\d
-          )\d{3}|
+            7390\d\d
+          )\d\d|
           (?:
             6\d|
             7[1-48]
@@ -10594,13 +10345,11 @@
         <possibleLengths national="9"/>
         <exampleNumber>911234567</exampleNumber>
         <nationalNumberPattern>
-          700[1-9]\d{5}|
           (?:
             7(?:
-              0[1-9]|
+              [03]\d|
               1[0-8]|
               2[1-35-79]|
-              3\d|
               77|
               86|
               99
@@ -10753,7 +10502,6 @@
         <possibleLengths national="[6-10]"/>
         <exampleNumber>412345678</exampleNumber>
         <nationalNumberPattern>
-          4946\d{2,6}|
           (?:
             4[0-8]|
             50
@@ -10838,7 +10586,7 @@
         <nationalNumberPattern>
           603\d{4}|
           (?:
-            3[0-5]|
+            3[0-6]|
             6[25-7]|
             8[58]
           )\d{5}
@@ -10952,13 +10700,13 @@
 
     <!-- Faroe Islands (FO) -->
     <!-- http://www.itu.int/oth/T0202000047/en -->
-    <!-- All numbers are formatted together, as a block. -->
+    <!-- https://www.fjarskiftiseftirlitid.fo/fo/fjarskifti/nummarskipan -->
     <territory id="FO" countryCode="298" internationalPrefix="00"
                nationalPrefixForParsing="(10(?:01|[12]0|88))">
       <availableFormats>
-        <numberFormat pattern="(\d{6})" carrierCodeFormattingRule="$CC $FG">
+        <numberFormat pattern="(\d{2})(\d{2})(\d{2})" carrierCodeFormattingRule="$CC $FG">
           <leadingDigits>[2-9]</leadingDigits>
-          <format>$1</format>
+          <format>$1 $2 $3</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
@@ -11005,12 +10753,7 @@
       <voip>
         <possibleLengths national="6"/>
         <exampleNumber>601234</exampleNumber>
-        <nationalNumberPattern>
-          (?:
-            6[0-36]|
-            88
-          )\d{4}
-        </nationalNumberPattern>
+        <nationalNumberPattern>6[0-36]\d{4}</nationalNumberPattern>
       </voip>
     </territory>
 
@@ -11976,44 +11719,53 @@
               0[03]0|
               3[35]3
             )|
-            (?:
-              40[04]|
-              900
-            )0|
-            5222
+            4(?:
+              0[04]0|
+              411
+            )|
+            5222|
+            9000
           )[0-4]\d{3}|
           (?:
             5(?:
               0(?:
                 0(?:
                   0\d|
-                  1[12]|
-                  22|
+                  1[125-8]|
+                  2[02]|
                   3[0-6]|
-                  44|
+                  4[04]|
                   5[05]|
                   77|
-                  88|
+                  8[0-58]|
                   9[09]
                 )|
                 (?:
                   [14]\d|
                   77
                 )\d|
-                22[02]
+                22[02]|
+                888
               )|
               1(?:
                 1(?:
                   [03][01]|
                   [124]\d|
-                  5[2-6]|
+                  5[02-6]|
                   7[0-6]
                 )|
                 4\d\d
               )|
-              [23]555|
+              2(?:
+                228|
+                555
+              )|
+              3555|
               4(?:
-                4\d\d|
+                4(?:
+                  [02-9]\d|
+                  14
+                )|
                 555
               )|
               5(?:
@@ -12290,10 +12042,7 @@
                mobileNumberPortableRegion="true">
       <availableFormats>
         <numberFormat pattern="(\d{3})(\d{4})">
-          <leadingDigits>
-            [237]|
-            8[0-2]
-          </leadingDigits>
+          <leadingDigits>[236-9]</leadingDigits>
           <format>$1 $2</format>
           <intlFormat>NA</intlFormat>
         </numberFormat>
@@ -12320,11 +12069,15 @@
         <possibleLengths national="9" localOnly="7"/>
         <exampleNumber>302345678</exampleNumber>
         <nationalNumberPattern>
-          3082[0-5]\d{4}|
+          3(?:
+            181[0-5]|
+            285[0-7]|
+            3810
+          )\d{4}|
           3(?:
             0(?:
-              [237]\d|
-              8[01]
+              [237-9]\d|
+              60
             )|
             [167](?:
               2[0-6]|
@@ -12334,7 +12087,7 @@
             2(?:
               2[0-5]|
               7\d|
-              80
+              8[0-4]
             )|
             3(?:
               2[0-3]|
@@ -12498,15 +12251,28 @@
     <territory id="GM" countryCode="220" internationalPrefix="00">
       <availableFormats>
         <numberFormat pattern="(\d{3})(\d{4})">
-          <leadingDigits>[2-9]</leadingDigits>
+          <leadingDigits>
+            [235-9]|
+            4(?:
+              [0-35]|
+              4[16-9]
+            )
+          </leadingDigits>
           <format>$1 $2</format>
+        </numberFormat>
+        <numberFormat pattern="(\d{2})(\d{3})(\d{4})">
+          <leadingDigits>[48]</leadingDigits>
+          <format>$1 $2 $3</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
-        <nationalNumberPattern>[2-9]\d{6}</nationalNumberPattern>
+        <nationalNumberPattern>
+          [48]\d{8}|
+          [2-9]\d{6}
+        </nationalNumberPattern>
       </generalDesc>
       <fixedLine>
-        <possibleLengths national="7"/>
+        <possibleLengths national="7,9"/>
         <exampleNumber>5661234</exampleNumber>
         <nationalNumberPattern>
           (?:
@@ -12514,7 +12280,20 @@
               [23]\d\d|
               4(?:
                 1[024679]|
-                [6-9]\d
+                (?:
+                  4(?:
+                    [237-9]\d|
+                    4[14-9]
+                  )|
+                  8[0-389]\d
+                )\d|
+                5(?:
+                  5(?:
+                    3\d|
+                    4[0-7]
+                  )|
+                  [67]\d\d
+                )
               )
             )|
             5(?:
@@ -12531,21 +12310,37 @@
               )
             )|
             8[0-389]\d\d
-          )\d{3}
+          )\d{3}|
+          44[6-9]\d{4}
         </nationalNumberPattern>
       </fixedLine>
       <!-- Prefix 8[67] is moved here based on the user report. -->
       <mobile>
-        <possibleLengths national="7"/>
+        <possibleLengths national="7,9"/>
         <exampleNumber>3012345</exampleNumber>
         <nationalNumberPattern>
-          556\d{4}|
           (?:
-            [23679]\d|
-            4[015]|
-            5[0-489]|
-            8[4-7]
-          )\d{5}
+            (?:
+              [23679]\d|
+              4[015]|
+              8(?:
+                (?:
+                  3[35]|
+                  6[68]|
+                  99
+                )\d|
+                7(?:
+                  [27]\d|
+                  4[015]
+                )
+              )
+            )\d|
+            5(?:
+              [0-489]\d|
+              56
+            )
+          )\d{4}|
+          8[4-7]\d{5}
         </nationalNumberPattern>
       </mobile>
     </territory>
@@ -13245,7 +13040,10 @@
               4[0-24]|
               5[56]
             )|
-            50[0-6]|
+            5(?:
+              0[0-6]|
+              1[0-256]
+            )|
             77[1-57]
           )\d{4}
         </nationalNumberPattern>
@@ -13258,12 +13056,11 @@
         <exampleNumber>6091234</exampleNumber>
         <nationalNumberPattern>
           (?:
-            51[01]|
             6\d\d|
             7(?:
-              [0-5]\d|
-              6[0-79]|
-              70
+              [0-6]\d|
+              7[089]|
+              8[016-9]
             )
           )\d{4}
         </nationalNumberPattern>
@@ -13288,11 +13085,6 @@
         <exampleNumber>9008123</exampleNumber>
         <nationalNumberPattern>9008\d{3}</nationalNumberPattern>
       </premiumRate>
-      <voip>
-        <possibleLengths national="7"/>
-        <exampleNumber>5151234</exampleNumber>
-        <nationalNumberPattern>515\d{4}</nationalNumberPattern>
-      </voip>
     </territory>
 
     <!-- Hong Kong (HK) -->
@@ -13372,10 +13164,11 @@
         <nationalNumberPattern>
           (?:
             4(?:
-              (?:
-                09|
-                24
-              )[3-6]|
+              0(?:
+                6[0-3]|
+                9[3-6]
+              )|
+              24[3-6]|
               44[0-35-9]|
               6(?:
                 4[0-57-9]|
@@ -13399,12 +13192,16 @@
                 78
               )[0-5]
             )|
-            70(?:
-              7[1-8]|
-              8[0-8]
+            7(?:
+              0(?:
+                7[1-8]|
+                8[0-8]
+              )|
+              10[1-4]
             )|
             84(?:
               4[0-2]|
+              5[01]|
               8[0-35-9]
             )|
             9(?:
@@ -13448,7 +13245,7 @@
         <nationalNumberPattern>
           7(?:
             1(?:
-              0[0-38]|
+              0[08]|
               1[0-3679]|
               3[013]|
               69|
@@ -13580,9 +13377,9 @@
               0[0-59]|
               1[1-9]|
               [23]\d|
-              4[02-7]|
+              4[02-8]|
               5[57]|
-              6[245]|
+              6[2458]|
               7[0135689]|
               8[01346-9]|
               9[0-2]
@@ -13592,12 +13389,13 @@
               2[3-59]|
               3[13-9]|
               4[0-68]|
-              5[1-3589]
+              5[1-3589]|
+              80
             )|
             5(?:
               0[2357-9]|
-              1[1-356]|
-              4[03-5]|
+              1[1-6]|
+              4[03-58]|
               5\d|
               6[014-69]|
               7[04]|
@@ -13614,6 +13412,8 @@
             )|
             7(?:
               0[5-79]|
+              2[01]|
+              58|
               6[46-9]|
               7[02-9]|
               8[034]|
@@ -14170,12 +13970,12 @@
           </leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
+        <!-- Format for UAN and Personal numbers -->
         <numberFormat pattern="(\d{3})(\d{3})(\d{3})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>70</leadingDigits>
-          <format>$1 $2 $3</format>
-        </numberFormat>
-        <numberFormat pattern="(\d{3})(\d{3})(\d{3})" nationalPrefixFormattingRule="($NP$FG)">
-          <leadingDigits>81</leadingDigits>
+          <leadingDigits>
+            70|
+            81
+          </leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
         <numberFormat pattern="(\d{2})(\d{3})(\d{4})" nationalPrefixFormattingRule="$NP$FG">
@@ -14334,8 +14134,8 @@
     <!-- http://en.wikipedia.org/wiki/%2B972 -->
     <!-- http://he.wikipedia.org/wiki/%D7%A7%D7%99%D7%93%D7%95%D7%9E%D7%AA_%D7%98%D7%9C%D7%A4%D7%95%D7%9F_%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C -->
     <!-- https://data.gov.il/he/datasets/tikshoret/israel-numbering-plan/74b44725-d8cc-4ae9-ba08-2c40a61ab68e -->
-    <territory id="IL" countryCode="972" internationalPrefix="0(?:0|1[2-9])" nationalPrefix="0"
-               mobileNumberPortableRegion="true">
+    <territory id="IL" countryCode="972" internationalPrefix="0(?:0|1(?:05|[2-9]))"
+               nationalPrefix="0" mobileNumberPortableRegion="true">
       <availableFormats>
         <!-- Short toll-free numbers (for hospitals). -->
         <numberFormat pattern="(\d{4})(\d{3})">
@@ -14421,10 +14221,12 @@
         <nationalNumberPattern>
           55(?:
             4(?:
-              0[0-3]|
-              [16]0
+              0[0-4]|
+              10|
+              6[015-9]
             )|
-            57[0-289]
+            57[0-289]|
+            8[06][0-2]
           )\d{4}|
           5(?:
             (?:
@@ -14490,9 +14292,10 @@
         <exampleNumber>771234567</exampleNumber>
         <nationalNumberPattern>
           7(?:
+            280[01]|
             38(?:
               [05]\d|
-              8[0138]
+              8[0-358]
             )|
             8(?:
               33|
@@ -14711,7 +14514,7 @@
             2[02]|
             33|
             4[04]|
-            79[1-7]|
+            79[1-5]|
             80[2-46]
           </leadingDigits>
           <leadingDigits>
@@ -14719,10 +14522,7 @@
             2[02]|
             33|
             4[04]|
-            79(?:
-              [1-6]|
-              7[19]
-            )|
+            79[1-5]|
             80(?:
               [2-4]|
               6[0-589]
@@ -14734,14 +14534,10 @@
             33|
             4[04]|
             79(?:
-              [124-6]|
+              [1245]|
               3(?:
                 [02-9]|
                 1[0-24-9]
-              )|
-              7(?:
-                1|
-                9[1-6]
               )
             )|
             80(?:
@@ -15273,7 +15069,7 @@
               80
             )|
             683|
-            79[1-7]
+            79[1-5]
           )\d{7}|
           (?:
             11|
@@ -15428,7 +15224,7 @@
               5[2-46-9]|
               [67][02-9]|
               8[013-7]|
-              9[089]
+              90
             )|
             8(?:
               1[1357-9]|
@@ -15468,10 +15264,7 @@
             )|
             7(?:
               887[02-9]|
-              9(?:
-                313|
-                79[07-9]
-              )
+              9313
             )|
             8(?:
               079[04-9]|
@@ -15519,8 +15312,7 @@
                 5[4589]
               )|
               70[0289]|
-              88[089]|
-              97[02-8]
+              88[089]
             )|
             8(?:
               0(?:
@@ -15609,7 +15401,7 @@
               6[6-9]|
               7[1-9]|
               8[0-79]|
-              9[089]
+              9[06-9]
             )|
             8(?:
               0[01589]|
@@ -15925,11 +15717,11 @@
               )|
               8(?:
                 [12]\d|
+                3[0-2]|
                 88
               )|
               9(?:
-                [01359]\d|
-                21|
+                [0-359]\d|
                 69|
                 77|
                 8[7-9]
@@ -16875,8 +16667,9 @@
           (?:
             427|
             7(?:
-              [78][0-25-9]|
-              9\d
+              11|
+              [29]\d|
+              [78][0-25-9]
             )
           )\d{6}
         </nationalNumberPattern>
@@ -17598,12 +17391,7 @@
       <mobile>
         <possibleLengths national="10"/>
         <exampleNumber>9012345678</exampleNumber>
-        <nationalNumberPattern>
-          (?:
-            601[0-4]0|
-            [7-9]0[1-9]\d\d
-          )\d{5}
-        </nationalNumberPattern>
+        <nationalNumberPattern>[6-9]0[1-9]\d{7}</nationalNumberPattern>
       </mobile>
       <pager>
         <possibleLengths national="10"/>
@@ -17735,10 +17523,10 @@
           (?:
             1(?:
               0[0-8]|
-              1\d|
+              [18]\d|
               2[014]|
-              30|
-              4[0-3]
+              3[05-9]|
+              4[0-6]
             )|
             7\d\d
           )\d{6}
@@ -18558,6 +18346,7 @@
               22|
               33|
               44|
+              5[15]|
               66|
               77|
               88|
@@ -18572,7 +18361,9 @@
             8(?:
               00|
               33|
+              44|
               55|
+              66|
               77|
               99
             )
@@ -18654,7 +18445,8 @@
                 55|
                 77
               )|
-              88[58]
+              88[58]|
+              999
             )|
             6(?:
               (?:
@@ -19060,14 +18852,16 @@
         </numberFormat>
         <!-- Format for mobile numbers. -->
         <numberFormat pattern="(\d{2})(\d{2})(\d{3})(\d{3})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>[23]</leadingDigits>
+          <leadingDigits>2</leadingDigits>
           <format>$1 $2 $3 $4</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
-          [23]\d{9}|
-          3\d{8}|
+          (?:
+            2\d|
+            3
+          )\d{8}|
           (?:
             [235-8]\d|
             41
@@ -19091,14 +18885,11 @@
         <possibleLengths national="9,10"/>
         <exampleNumber>2023123456</exampleNumber>
         <nationalNumberPattern>
+          208[78]\d{6}|
           (?:
-            20(?:
-              [23579]\d|
-              8[78]
-            )|
-            30[24]\d
-          )\d{6}|
-          30\d{7}
+            20[23579]|
+            30
+          )\d{7}
         </nationalNumberPattern>
       </mobile>
     </territory>
@@ -19313,7 +19104,7 @@
     <!-- Liechtenstein (LI) -->
     <!-- The national prefix of "0" is only used for 0800 and 0900 numbers. Three carrier-selection
          codes are in use. -->
-    <!-- http://www.llv.li/#/11193 -->
+    <!-- https://www.llv.li/en/national-administration/office-for-communications/electronic-communication/numbering -->
     <!-- https://www.itu.int/oth/T020200007B/en -->
     <territory id="LI" countryCode="423" internationalPrefix="00" nationalPrefix="0"
                nationalPrefixForParsing="(1001)|0">
@@ -19376,7 +19167,7 @@
               2[024]|
               3\d|
               6[02-578]|
-              96
+              9[06]
             )|
             3(?:
               [24]0|
@@ -19402,7 +19193,7 @@
                 [024-68]\d|
                 1[01]|
                 3[7-9]|
-                70
+                7[02]
               )
             )\d|
             7(?:
@@ -20129,6 +19920,7 @@
             7(?:
               [016-8]\d|
               2[0-8]|
+              3[01]|
               5[0-5]
             )
           )\d{6}
@@ -20218,13 +20010,14 @@
           )\d{5}
         </nationalNumberPattern>
       </fixedLine>
-      <!-- 4X mobile numbers are actually used by Kosovo. -->
+      <!-- 4X mobile numbers are actually used by Kosovo, but it is supported here as it is mentioned
+           in the ITU doc. -->
       <mobile>
         <possibleLengths national="8,9"/>
         <exampleNumber>612345678</exampleNumber>
         <nationalNumberPattern>
           4(?:
-            [469]\d|
+            [46]\d|
             5[1-9]
           )\d{5}|
           (?:
@@ -20805,7 +20598,7 @@
             )|
             4(?:
               0[0-4]|
-              4[1-59]
+              4[1-69]
             )
           )\d{5}
         </nationalNumberPattern>
@@ -21234,7 +21027,7 @@
 
     <!-- Mongolia (MN) -->
     <!-- http://www.itu.int/oth/T020200008E/en -->
-    <!-- https://crc.gov.mn/articles/slug11334/en -->
+    <!-- https://crc.gov.mn/posts/slug11334 -->
     <territory id="MN" countryCode="976" internationalPrefix="001" nationalPrefix="0">
       <availableFormats>
         <!-- For fixed-line single digit area code numbers. We have only "1" as single digit
@@ -21672,16 +21465,17 @@
     <territory id="MR" countryCode="222" internationalPrefix="00">
       <availableFormats>
         <numberFormat pattern="(\d{2})(\d{2})(\d{2})(\d{2})">
-          <leadingDigits>[2-48]</leadingDigits>
+          <leadingDigits>[2-478]</leadingDigits>
           <format>$1 $2 $3 $4</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
+          800\d{5}|
           (?:
-            [2-4]\d\d|
-            800
-          )\d{5}
+            [2-4]\d|
+            77
+          )\d{6}
         </nationalNumberPattern>
       </generalDesc>
       <fixedLine>
@@ -21701,7 +21495,12 @@
       <mobile>
         <possibleLengths national="8"/>
         <exampleNumber>22123456</exampleNumber>
-        <nationalNumberPattern>[2-4][0-46-9]\d{6}</nationalNumberPattern>
+        <nationalNumberPattern>
+          (?:
+            [2-4][0-46-9]|
+            77
+          )\d{6}
+        </nationalNumberPattern>
       </mobile>
       <tollFree>
         <possibleLengths national="8"/>
@@ -22128,12 +21927,8 @@
           <leadingDigits>1[2-9]</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
-        <numberFormat pattern="(\d{3})(\d{3})(\d{3})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>2</leadingDigits>
-          <format>$1 $2 $3</format>
-        </numberFormat>
         <numberFormat pattern="(\d{3})(\d{2})(\d{2})(\d{2})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>[137-9]</leadingDigits>
+          <leadingDigits>[1-37-9]</leadingDigits>
           <format>$1 $2 $3 $4</format>
         </numberFormat>
       </availableFormats>
@@ -22151,14 +21946,9 @@
            been found so this is being retained for now. It is possible however that these may be
            old-format mobile numbers. -->
       <fixedLine>
-        <possibleLengths national="7,9"/>
+        <possibleLengths national="7"/>
         <exampleNumber>1234567</exampleNumber>
-        <nationalNumberPattern>
-          (?:
-            1[2-9]|
-            2[12]\d\d
-          )\d{5}
-        </nationalNumberPattern>
+        <nationalNumberPattern>1[2-9]\d{5}</nationalNumberPattern>
       </fixedLine>
       <mobile>
         <possibleLengths national="9"/>
@@ -22166,6 +21956,7 @@
         <nationalNumberPattern>
           111\d{6}|
           (?:
+            2[12]|
             31|
             77|
             [89][89]
@@ -22624,7 +22415,7 @@
         <numberFormat pattern="(\d{2})(\d{3})(\d{3,4})">
           <leadingDigits>
             2|
-            8[2-79]
+            8[2-9]
           </leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
@@ -22656,7 +22447,7 @@
       <mobile>
         <possibleLengths national="9"/>
         <exampleNumber>821234567</exampleNumber>
-        <nationalNumberPattern>8[2-79]\d{7}</nationalNumberPattern>
+        <nationalNumberPattern>8[2-9]\d{7}</nationalNumberPattern>
       </mobile>
       <!-- Unsure of the length requirement on toll-free numbers, so using 9 based on online
            examples. -->
@@ -23066,7 +22857,7 @@
             )|
             9(?:
               0[1-9]|
-              1[1-6]
+              1[0-6]
             )
           )\d{7}
         </nationalNumberPattern>
@@ -23361,11 +23152,11 @@
                internationalPrefix="00" mobileNumberPortableRegion="true">
       <availableFormats>
         <numberFormat pattern="(\d{3})(\d{2})(\d{3})">
-          <leadingDigits>8</leadingDigits>
+          <leadingDigits>[489]</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
         <numberFormat pattern="(\d{2})(\d{2})(\d{2})(\d{2})">
-          <leadingDigits>[2-79]</leadingDigits>
+          <leadingDigits>[235-7]</leadingDigits>
           <format>$1 $2 $3 $4</format>
         </numberFormat>
       </availableFormats>
@@ -23386,7 +23177,7 @@
             2[1-4]|
             3[1-3578]|
             5[1-35-7]|
-            6[1-4679]|
+            6[1-46-9]|
             7[0-8]
           )\d{6}
         </nationalNumberPattern>
@@ -23397,8 +23188,12 @@
         <possibleLengths national="8"/>
         <exampleNumber>40612345</exampleNumber>
         <nationalNumberPattern>
+          45(?:
+            [0-24-9]\d|
+            3[0-57-9]
+          )\d{4}|
           (?:
-            4[015-8]|
+            4[016-8]|
             9\d
           )\d{6}
         </nationalNumberPattern>
@@ -23687,14 +23482,16 @@
              2Degrees themselves. See formatting on http://www.2degreesmobile.co.nz for an example
              of the latter. We follow the same pattern for 020 (Orcon) and 028 (mixed) numbers. -->
         <numberFormat pattern="(\d{2})(\d{3,4})(\d{4})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>
-            1|
-            2[028]
-          </leadingDigits>
+          <leadingDigits>2[028]</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
+        <!-- Prefix 11 with length 10-14 digits -->
+        <numberFormat pattern="(\d{2})(\d{3})(\d{3})(\d{2,6})" nationalPrefixFormattingRule="$NP$FG">
+          <leadingDigits>1</leadingDigits>
+          <format>$1 $2 $3 $4</format>
+        </numberFormat>
         <!-- Mobile numbers do not have exclusive leading digits - formatting depends on number length.
-             Vodafone numbers can be 8 digits (without leading 0)."
+             Vodafone numbers can be 8 digits (without leading 0).
              Paging numbers and some mobile numbers (Telecom/Vodafone/TelstraClear). -->
         <numberFormat pattern="(\d{2})(\d{3})(\d{3,5})" nationalPrefixFormattingRule="$NP$FG">
           <leadingDigits>
@@ -23709,16 +23506,17 @@
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
-          [1289]\d{9}|
-          50\d{5}(?:
-            \d{2,3}
-          )?|
-          [27-9]\d{7,8}|
+          11\d{8,12}|
+          [29]\d{7,9}|
           (?:
             [34]\d|
             6[0-35-9]
           )\d{6}|
-          8\d{4,6}
+          50\d{5}(?:
+            \d{2,3}
+          )?|
+          7\d{7,8}|
+          8\d{4,9}
         </nationalNumberPattern>
       </generalDesc>
       <fixedLine>
@@ -23764,18 +23562,16 @@
            be found with lengths 8 and 9. 7 digit 'Nation-Wide Service' numbers are also included
            here. -->
       <premiumRate>
-        <possibleLengths national="[7-10]"/>
+        <possibleLengths national="[7-14]"/>
         <exampleNumber>900123456</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            1[13-57-9]\d{5}|
-            50(?:
-              0[08]|
-              30|
-              66|
-              77|
-              88
-            )
+          11\d{8,12}|
+          50(?:
+            0[08]|
+            30|
+            66|
+            77|
+            88
           )\d{3}|
           90\d{6,8}
         </nationalNumberPattern>
@@ -23941,7 +23737,7 @@
             )|
             4(?:
               00|
-              3[0-579]|
+              3[0-79]|
               4\d|
               7[0-57-9]
             )|
@@ -23972,14 +23768,14 @@
             )|
             9(?:
               0[5-9]|
-              1[0135-8]|
+              1[0-35-8]|
               2[036-9]|
               3[35-79]|
               40|
               5[0457-9]|
               6[05-9]|
               7[04-9]|
-              8[35-8]|
+              8[235-8]|
               9\d
             )
           )\d{4}
@@ -24080,6 +23876,7 @@
         <nationalNumberPattern>
           (?:
             (?:
+              19[02-68]|
               (?:
                 4[34]|
                 5[14]
@@ -24221,7 +24018,7 @@
           <leadingDigits>
             18|
             [2-69]|
-            85
+            85[02-46-9]
           </leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
@@ -24264,7 +24061,7 @@
         <nationalNumberPattern>
           (?:
             7\d|
-            8[1-48]
+            8[1-58]
           )\d{6}
         </nationalNumberPattern>
       </mobile>
@@ -24285,7 +24082,7 @@
         <exampleNumber>2751234</exampleNumber>
         <nationalNumberPattern>
           2(?:
-            0[0-57]|
+            0[0-7]|
             7[568]
           )\d{4}
         </nationalNumberPattern>
@@ -24680,7 +24477,7 @@
         <exampleNumber>3012345678</exampleNumber>
         <nationalNumberPattern>
           3(?:
-            [0-247]\d|
+            [0-2479]\d|
             3[0-79]|
             55|
             64
@@ -25183,7 +24980,7 @@
     </territory>
 
     <!-- Portugal (PT) -->
-    <!-- http://www.anacom.pt/render.jsp?categoryId=279098 -->
+    <!-- https://www.anacom.pt/render.jsp?categoryId=350154 -->
     <territory id="PT" countryCode="351" internationalPrefix="00" mobileNumberPortableRegion="true">
       <availableFormats>
         <!-- Note: the wikipedia page suggests that mobile numbers may also be formatted with only
@@ -25284,7 +25081,7 @@
             76(?:
               0[1-57]|
               1[2-47]|
-              2[237]
+              2[1-37]
             )
           )\d{5}
         </nationalNumberPattern>
@@ -25488,7 +25285,7 @@
           <leadingDigits>
             9(?:
               [5-79]|
-              8[1-7]
+              8[1-8]
             )
           </leadingDigits>
           <format>$1 $2</format>
@@ -25570,6 +25367,7 @@
         <possibleLengths national="9"/>
         <exampleNumber>961456789</exampleNumber>
         <nationalNumberPattern>
+          9881\d{5}|
           9(?:
             51|
             6[129]|
@@ -25793,14 +25591,14 @@
              \d{2}\d{3}\d{4} grouping, since the yellow pages (http://en.paginiaurii.ro/) and the
              majority of numbers found online follow this convention. -->
         <numberFormat pattern="(\d{3})(\d{3})(\d{3})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>[236-9]</leadingDigits>
+          <leadingDigits>[237-9]</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
           (?:
-            [236-8]\d|
+            [2378]\d|
             90
           )\d{7}|
           [23]\d{5}
@@ -25834,22 +25632,13 @@
         <possibleLengths national="9"/>
         <exampleNumber>712034567</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            630|
-            702
-          )0\d{5}|
-          (?:
-            6(?:
-              00|
-              2\d
-            )|
-            7(?:
-              0[013-9]|
-              1[0-3]|
-              [2-7]\d|
-              8[03-8]|
-              9[0-39]
-            )
+          7020\d{5}|
+          7(?:
+            0[013-9]|
+            1[0-3]|
+            [2-7]\d|
+            8[03-8]|
+            9[0-39]
           )\d{6}
         </nationalNumberPattern>
       </mobile>
@@ -26209,7 +25998,7 @@
     <!-- According to ITU, there is no national prefix. However, this is still used. As of June 3rd
          2011, this was confirmed by a Rwandan local. It is also shown in this format on pages such
          as http://www.tigo.co.rw "Choose Your Number" service. -->
-    <!-- http://www.rura.gov.rw/docs/RWANDA_NATIONAL_NUMBERING_PLAN.pdf -->
+    <!-- https://www.rura.rw/sectors/ict/key-ict-documents -->
     <!-- http://en.wikipedia.org/wiki/+250 -->
     <territory id="RW" countryCode="250" internationalPrefix="00" nationalPrefix="0">
       <availableFormats>
@@ -26356,7 +26145,7 @@
             7|
             8[4-9]|
             9(?:
-              [1-8]|
+              [0-8]|
               9[0-8]
             )
           </leadingDigits>
@@ -26388,24 +26177,16 @@
         <possibleLengths national="5,7"/>
         <exampleNumber>7421234</exampleNumber>
         <nationalNumberPattern>
-          48\d{3}|
           (?:
-            (?:
-              6[89]|
-              7[1-9]|
-              8[4-9]
-            )\d|
-            9(?:
-              1[2-9]|
-              2[013-9]|
-              3[0-2]|
-              [46]\d|
-              5[0-46-9]|
-              7[0-689]|
-              8[0-79]|
-              9[0-8]
-            )
-          )\d{4}
+            48|
+            99[0-8]\d
+          )\d{3}|
+          (?:
+            6[89]|
+            7[1-9]|
+            8[4-9]|
+            9[0-8]
+          )\d{5}
         </nationalNumberPattern>
       </mobile>
       <tollFree>
@@ -26763,7 +26544,7 @@
       <mobile>
         <possibleLengths national="9"/>
         <exampleNumber>701234567</exampleNumber>
-        <nationalNumberPattern>7[02369]\d{7}</nationalNumberPattern>
+        <nationalNumberPattern>7[023689]\d{7}</nationalNumberPattern>
       </mobile>
       <pager>
         <possibleLengths national="9"/>
@@ -26893,15 +26674,11 @@
         <possibleLengths national="8"/>
         <exampleNumber>81234567</exampleNumber>
         <nationalNumberPattern>
-          898[02-9]\d{4}|
+          80[1-9]\d{5}|
           (?:
-            8(?:
-              0[1-9]|
-              [1-8]\d|
-              9[0-79]
-            )|
-            9[0-8]\d
-          )\d{5}
+            8[1-9]|
+            9[0-8]
+          )\d{6}
         </nationalNumberPattern>
       </mobile>
       <tollFree>
@@ -26938,15 +26715,15 @@
       </uan>
     </territory>
 
-    <!-- St. Helena (SH) -->
+    <!-- St. Helena, Ascension & Tristan da Cunha (SH) -->
     <!-- Main region for 'TA' -->
     <!-- http://www.itu.int/oth/T02020000AF/en -->
-    <territory id="SH" mainCountryForCode="true" countryCode="290" leadingDigits="[256]"
+    <territory id="SH" mainCountryForCode="true" countryCode="290" leadingDigits="[2569]"
                internationalPrefix="00">
       <generalDesc>
         <nationalNumberPattern>
           (?:
-            [256]\d|
+            [2569]\d|
             8
           )\d{3}
         </nationalNumberPattern>
@@ -26971,7 +26748,7 @@
       <mobile>
         <possibleLengths national="5"/>
         <exampleNumber>51234</exampleNumber>
-        <nationalNumberPattern>[56]\d{4}</nationalNumberPattern>
+        <nationalNumberPattern>[569]\d{4}</nationalNumberPattern>
       </mobile>
       <!-- The ITU doc reserves prefixes 260 and 261 for Information Service and prefix 263 for
            Flexible access. We do not support these prefixes as we do not have any information
@@ -26985,7 +26762,7 @@
 
     <!-- Slovenia (SI) -->
     <!-- http://www.itu.int/oth/T02020000BE/en -->
-    <!-- http://www.akos-rs.si/numbering-space -->
+    <!-- https://www.akos-rs.si/telekomunikacije/raziscite/stevilski-prostor -->
     <territory id="SI" countryCode="386" preferredInternationalPrefix="00"
                internationalPrefix="00|10(?:22|66|88|99)" nationalPrefix="0"
                mobileNumberPortableRegion="true">
@@ -27007,7 +26784,7 @@
         <numberFormat pattern="(\d{2})(\d{3})(\d{3})" nationalPrefixFormattingRule="$NP$FG">
           <leadingDigits>
             [37][01]|
-            4[0139]|
+            4[013]|
             51|
             6
           </leadingDigits>
@@ -27038,9 +26815,10 @@
       </fixedLine>
       <!-- 43 range is mentioned as geographic number in 18.VII.2018 ITU doc where as previous
            ITU doc (15.III.2017) says it is MVNO. Supporting it under mobile as we found the
-           numbers does not belong to same area. We include 049 here - it is VoIP in the plan,
-           but is actually used to provide mobile coverage to Kosovo. Supporting all 69X numbers
-           based on Wikipedia and some sub ranges being present in IR 21 doc. -->
+           numbers does not belong to same area. -->
+      <!-- Supporting all 69X numbers based on Wikipedia and some sub ranges being present
+           in IR 21 doc. -->
+      <!-- Prefix 049 has been removed as it is no longer listed in the latest numbering plan. -->
       <mobile>
         <possibleLengths national="8"/>
         <exampleNumber>31234567</exampleNumber>
@@ -27052,7 +26830,7 @@
           )\d{4}|
           (?:
             [37][01]|
-            4[0139]|
+            4[013]|
             51|
             6[489]
           )\d{6}
@@ -27119,8 +26897,12 @@
         <possibleLengths national="8"/>
         <exampleNumber>41234567</exampleNumber>
         <nationalNumberPattern>
+          45(?:
+            [0-24-9]\d|
+            3[0-57-9]
+          )\d{4}|
           (?:
-            4[015-8]|
+            4[016-8]|
             9\d
           )\d{6}
         </nationalNumberPattern>
@@ -27457,17 +27239,9 @@
         <exampleNumber>301012345</exampleNumber>
         <nationalNumberPattern>
           3(?:
-            0(?:
-              1[0-2]|
-              80
-            )|
-            282|
-            3(?:
-              8[1-9]|
-              9[3-9]
-            )|
-            611
-          )\d{5}
+            [026]\d|
+            3[89]
+          )\d{6}
         </nationalNumberPattern>
       </fixedLine>
       <mobile>
@@ -27475,9 +27249,8 @@
         <exampleNumber>701234567</exampleNumber>
         <nationalNumberPattern>
           7(?:
-            [015-8]\d|
-            21|
-            90
+            [015-9]\d|
+            21
           )\d{6}
         </nationalNumberPattern>
       </mobile>
@@ -27503,15 +27276,9 @@
         <exampleNumber>933301234</exampleNumber>
         <nationalNumberPattern>
           (?:
-            3(?:
-              392|
-              9[01]\d
-            )\d|
-            93(?:
-              3[13]0|
-              929
-            )
-          )\d{4}
+            39|
+            93
+          )\d{7}
         </nationalNumberPattern>
       </voip>
     </territory>
@@ -27545,34 +27312,24 @@
           </leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
-        <numberFormat pattern="(\d)(\d{7})">
-          <leadingDigits>
-            (?:
-              2|
-              90
-            )4|
-            [67]
-          </leadingDigits>
-          <format>$1 $2</format>
-        </numberFormat>
-        <numberFormat pattern="(\d{3})(\d{3})(\d{3})">
-          <leadingDigits>
-            [348]|
-            64|
-            79|
-            90
-          </leadingDigits>
-          <format>$1 $2 $3</format>
-        </numberFormat>
         <numberFormat pattern="(\d{2})(\d{5,7})">
           <leadingDigits>
             1|
             28|
-            6[0-35-9]|
-            7[67]|
             9[2-9]
           </leadingDigits>
           <format>$1 $2</format>
+        </numberFormat>
+        <numberFormat pattern="(\d)(\d{7})">
+          <leadingDigits>
+            [267]|
+            904
+          </leadingDigits>
+          <format>$1 $2</format>
+        </numberFormat>
+        <numberFormat pattern="(\d{2})(\d{3})(\d{4})">
+          <leadingDigits>[346-9]</leadingDigits>
+          <format>$1 $2 $3</format>
         </numberFormat>
       </availableFormats>
       <generalDesc>
@@ -27620,7 +27377,7 @@
                 3[59]|
                 4[89]|
                 6\d|
-                7[679]|
+                7[0-35-9]|
                 8[08]
               )\d|
               9(?:
@@ -27686,7 +27443,7 @@
         <nationalNumberPattern>
           (?:
             6[08]|
-            7[124-7]|
+            7[1-79]|
             8[1-9]
           )\d{5}
         </nationalNumberPattern>
@@ -27993,20 +27750,20 @@
         <possibleLengths national="8,9" localOnly="6,7"/>
         <exampleNumber>112345678</exampleNumber>
         <nationalNumberPattern>
-          21\d{6,7}|
           (?:
             1(?:
-              [14]\d|
+              [1478]\d|
               [2356]
             )|
-            2[235]|
+            21\d|
             3(?:
               [13]\d|
               4
             )|
             4[134]|
             5[1-3]
-          )\d{6}
+          )\d{6}|
+          2[1-5]\d{6}
         </nationalNumberPattern>
       </fixedLine>
       <!-- Numbers have been found online for the prefixes 922, 95[138], and 96[05]. -->
@@ -28016,7 +27773,7 @@
         <nationalNumberPattern>
           (?:
             50|
-            9[1-9]
+            9[03-689]
           )\d{7}
         </nationalNumberPattern>
       </mobile>
@@ -28289,7 +28046,7 @@
         <exampleNumber>90112345</exampleNumber>
         <nationalNumberPattern>
           (?:
-            7[0-289]|
+            7[0-389]|
             9[0-36-9]
           )\d{6}
         </nationalNumberPattern>
@@ -28606,12 +28363,7 @@
         </numberFormat>
       </availableFormats>
       <generalDesc>
-        <nationalNumberPattern>
-          (?:
-            [1-6]\d|
-            71
-          )\d{6}
-        </nationalNumberPattern>
+        <nationalNumberPattern>[1-7]\d{7}</nationalNumberPattern>
       </generalDesc>
       <!-- Additional prefixes from the wikipedia page. -->
       <fixedLine>
@@ -28657,7 +28409,7 @@
         <nationalNumberPattern>
           (?:
             6\d|
-            71
+            7[12]
           )\d{6}
         </nationalNumberPattern>
       </mobile>
@@ -28852,7 +28604,7 @@
         <!-- Mobile and personal numbers. -->
         <numberFormat pattern="(\d{3})(\d{3})(\d{2})(\d{2})" nationalPrefixFormattingRule="$NP$FG"
                       nationalPrefixOptionalWhenFormatting="true">
-          <leadingDigits>5[0-79]</leadingDigits>
+          <leadingDigits>5</leadingDigits>
           <format>$1 $2 $3 $4</format>
         </numberFormat>
         <!-- In online references we see both these formats for mobile and fixed-line numbers:
@@ -28927,9 +28679,12 @@
         <possibleLengths national="10"/>
         <exampleNumber>5012345678</exampleNumber>
         <nationalNumberPattern>
-          561(?:
-            011|
-            61\d
+          5(?:
+            61(?:
+              011|
+              61\d
+            )|
+            82[2-5]\d\d
           )\d{4}|
           5(?:
             [03-5]\d|
@@ -29476,8 +29231,8 @@
         <exampleNumber>621234567</exampleNumber>
         <nationalNumberPattern>
           (?:
-            6[1-35-9]|
-            7[013-9]
+            6[0-35-9]|
+            7\d
           )\d{7}
         </nationalNumberPattern>
       </mobile>
@@ -29678,22 +29433,35 @@
         <numberFormat pattern="(\d{4})(\d{5})" nationalPrefixFormattingRule="$NP$FG">
           <leadingDigits>202</leadingDigits>
           <leadingDigits>2024</leadingDigits>
+          <leadingDigits>20240</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
         <!-- Fixed and mobile format. -->
         <numberFormat pattern="(\d{3})(\d{6})" nationalPrefixFormattingRule="$NP$FG">
           <leadingDigits>
-            [27-9]|
+            20[0-35-7]|
             4(?:
               6[45]|
               [7-9]
-            )
+            )|
+            [7-9]
+          </leadingDigits>
+          <leadingDigits>
+            20(?:
+              [0135-7]|
+              2[5-9]
+            )|
+            4(?:
+              6[45]|
+              [7-9]
+            )|
+            [7-9]
           </leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
         <!-- 2-digit area codes -->
         <numberFormat pattern="(\d{2})(\d{7})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>[34]</leadingDigits>
+          <leadingDigits>[2-4]</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
       </availableFormats>
@@ -29717,7 +29485,7 @@
         <nationalNumberPattern>
           20(?:
             (?:
-              240|
+              24[09]|
               30[67]
             )\d|
             6(?:
@@ -29742,11 +29510,14 @@
         <possibleLengths national="9"/>
         <exampleNumber>712345678</exampleNumber>
         <nationalNumberPattern>
-          72[48]0\d{5}|
+          7(?:
+            28|
+            34
+          )0\d{5}|
           7(?:
             [014-8]\d|
-            2[0167]|
-            3[06]|
+            2[01467]|
+            3[0-267]|
             9[0-589]
           )\d{6}
         </nationalNumberPattern>
@@ -29811,13 +29582,7 @@
         <possibleLengths national="10" localOnly="7"/>
         <exampleNumber>2015550123</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            274[27]|
-            (?:
-              472|
-              983
-            )[2-47-9]
-          )\d{6}|
+          983[2-57-9]\d{6}|
           (?:
             2(?:
               0[1-35-9]|
@@ -29827,7 +29592,7 @@
               4[08]|
               5[1-46]|
               6[0279]|
-              7[0269]|
+              7[02469]|
               8[13]
             )|
             3(?:
@@ -29848,7 +29613,7 @@
               4[023578]|
               58|
               6[349]|
-              7[0589]|
+              7[02589]|
               8[04]
             )|
             5(?:
@@ -29911,13 +29676,7 @@
         <possibleLengths national="10" localOnly="7"/>
         <exampleNumber>2015550123</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            274[27]|
-            (?:
-              472|
-              983
-            )[2-47-9]
-          )\d{6}|
+          983[2-57-9]\d{6}|
           (?:
             2(?:
               0[1-35-9]|
@@ -29927,7 +29686,7 @@
               4[08]|
               5[1-46]|
               6[0279]|
-              7[0269]|
+              7[02469]|
               8[13]
             )|
             3(?:
@@ -29948,7 +29707,7 @@
               4[023578]|
               58|
               6[349]|
-              7[0589]|
+              7[02589]|
               8[04]
             )|
             5(?:
@@ -30232,12 +29991,6 @@
               )
             )|
             7(?:
-              0(?:
-                5[4-9]|
-                6[0146]|
-                7[124-6]|
-                9[135-8]
-              )|
               [168]\d\d|
               2(?:
                 22|
@@ -31116,13 +30869,6 @@
           <format>$1 $2</format>
           <intlFormat>NA</intlFormat>
         </numberFormat>
-        <!-- UAN, but not marked as national only (there are instance of numbers in these ranges
-             formatted for international dialling online, but they could be auto-generated). -->
-        <numberFormat pattern="(\d{2})(\d{5})" nationalPrefixFormattingRule="$NP$FG"
-                      nationalPrefixOptionalWhenFormatting="true">
-          <leadingDigits>80</leadingDigits>
-          <format>$1 $2</format>
-        </numberFormat>
         <!-- National only UAN -->
         <numberFormat pattern="(\d{3})(\d{4,5})" nationalPrefixFormattingRule="$NP$FG"
                       nationalPrefixOptionalWhenFormatting="true">
@@ -31151,7 +30897,7 @@
         </numberFormat>
         <numberFormat pattern="(\d{3})(\d{3})(\d{3})" nationalPrefixFormattingRule="$NP$FG"
                       nationalPrefixOptionalWhenFormatting="true">
-          <leadingDigits>[357-9]</leadingDigits>
+          <leadingDigits>[1357-9]</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
         <!-- 2-digit area codes (big cities) -->
@@ -31171,8 +30917,8 @@
         <nationalNumberPattern>
           [12]\d{9}|
           [135-9]\d{8}|
-          [16]\d{7}|
-          [16-8]\d{6}
+          [16]\d{6,7}|
+          7\d{6}
         </nationalNumberPattern>
       </generalDesc>
       <noInternationalDialling>
@@ -31212,7 +30958,7 @@
         <nationalNumberPattern>
           121[0-3]\d{5}|
           (?:
-            160|
+            1[46]0|
             (?:
               3\d|
               7[06-9]
@@ -31268,10 +31014,7 @@
         <possibleLengths national="7,8"/>
         <exampleNumber>1992000</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            [17]99|
-            80\d
-          )\d{4}|
+          [17]99\d{4}|
           69\d{5,6}
         </nationalNumberPattern>
       </uan>
@@ -31591,7 +31334,7 @@
       <mobile>
         <possibleLengths national="9"/>
         <exampleNumber>712345678</exampleNumber>
-        <nationalNumberPattern>7[01378]\d{7}</nationalNumberPattern>
+        <nationalNumberPattern>7[0-378]\d{7}</nationalNumberPattern>
       </mobile>
     </territory>
 
@@ -31905,70 +31648,21 @@
     <!-- https://telone.co.zw/sites/default/files/TelOneNewAreaCodesUpdated.pdf -->
     <territory id="ZW" countryCode="263" internationalPrefix="00" nationalPrefix="0">
       <availableFormats>
-        <!-- Three-digit area codes (short format) -->
-        <numberFormat pattern="(\d{3})(\d{3,5})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>
-            2(?:
-              0[45]|
-              2[278]|
-              [49]8
-            )|
-            3(?:
-              [09]8|
-              17
-            )|
-            6(?:
-              [29]8|
-              37|
-              75
-            )|
-            [23][78]|
-            (?:
-              33|
-              5[15]|
-              6[68]
-            )[78]
-          </leadingDigits>
-          <format>$1 $2</format>
-        </numberFormat>
-        <!-- One-digit area codes -->
-        <numberFormat pattern="(\d)(\d{3})(\d{2,4})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>[49]</leadingDigits>
-          <format>$1 $2 $3</format>
-        </numberFormat>
         <!-- Tollfree Numbers -->
         <numberFormat pattern="(\d{3})(\d{4})" nationalPrefixFormattingRule="$NP$FG">
           <leadingDigits>80</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
+        <!-- Two-digit area codes (long format) -->
+        <numberFormat pattern="(\d{2})(\d{3})(\d{3,4})" nationalPrefixFormattingRule="$NP$FG">
+          <leadingDigits>29[013-9]</leadingDigits>
+          <format>$1 $2 $3</format>
+        </numberFormat>
         <!-- Format of new fixed-line ranges after renumbering. -->
         <numberFormat pattern="(\d{2})(\d{7})" nationalPrefixFormattingRule="($NP$FG)">
           <leadingDigits>
-            24|
-            8[13-59]|
-            (?:
-              2[05-79]|
-              39|
-              5[45]|
-              6[15-8]
-            )2
-          </leadingDigits>
-          <leadingDigits>
-            2(?:
-              02[014]|
-              4|
-              [56]20|
-              [79]2
-            )|
-            392|
-            5(?:
-              42|
-              525
-            )|
-            6(?:
-              [16-8]21|
-              52[013]
-            )|
+            [256]|
+            39|
             8[13-59]
           </leadingDigits>
           <format>$1 $2</format>
@@ -31980,30 +31674,7 @@
         </numberFormat>
         <!-- Three-digit area codes (long format) -->
         <numberFormat pattern="(\d{3})(\d{3})(\d{3,4})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>
-            2(?:
-              1[39]|
-              2[0157]|
-              [378]|
-              [56][14]
-            )|
-            3(?:
-              12|
-              29
-            )
-          </leadingDigits>
-          <leadingDigits>
-            2(?:
-              1[39]|
-              2[0157]|
-              [378]|
-              [56][14]
-            )|
-            3(?:
-              123|
-              29
-            )
-          </leadingDigits>
+          <leadingDigits>3</leadingDigits>
           <format>$1 $2 $3</format>
         </numberFormat>
         <!-- VOIP numbers -->
@@ -32011,77 +31682,13 @@
           <leadingDigits>8</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
-        <!-- Two-digit area codes (short format) -->
-        <numberFormat pattern="(\d{2})(\d{3,5})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>
-            1|
-            2(?:
-              0[0-36-9]|
-              12|
-              29|
-              [56]
-            )|
-            3(?:
-              1[0-689]|
-              [24-6]
-            )|
-            5(?:
-              [0236-9]|
-              1[2-4]
-            )|
-            6(?:
-              [013-59]|
-              7[0-46-9]
-            )|
-            (?:
-              33|
-              55|
-              6[68]
-            )[0-69]|
-            (?:
-              29|
-              3[09]|
-              62
-            )[0-79]
-          </leadingDigits>
-          <format>$1 $2</format>
-        </numberFormat>
-        <!-- Two-digit area codes (long format) -->
-        <numberFormat pattern="(\d{2})(\d{3})(\d{3,4})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>
-            29[013-9]|
-            39|
-            54
-          </leadingDigits>
-          <format>$1 $2 $3</format>
-        </numberFormat>
-        <!-- Four-digit area codes (short format) -->
-        <numberFormat pattern="(\d{4})(\d{3,5})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>
-            (?:
-              25|
-              54
-            )8
-          </leadingDigits>
-          <leadingDigits>
-            258|
-            5483
-          </leadingDigits>
-          <format>$1 $2</format>
-        </numberFormat>
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
-          2(?:
-            [0-57-9]\d{6,8}|
-            6[0-24-9]\d{6,7}
-          )|
-          [38]\d{9}|
-          [35-8]\d{8}|
-          [3-6]\d{7}|
-          [1-689]\d{6}|
-          [1-3569]\d{5}|
-          [1356]\d{4}
+          8\d{6}(?:
+            \d{3}
+          )?|
+          [235-8]\d{8}
         </nationalNumberPattern>
       </generalDesc>
       <!-- The first block has the new renumbering format <New_Area_Code>+<New_Prefix>+<SN>. We are
@@ -32097,145 +31704,36 @@
            5. Then we have 4 digit area code.
            6. Then we have 1 digit area code with SN(6,7). -->
       <fixedLine>
-        <possibleLengths national="[5-10]" localOnly="3,4"/>
-        <exampleNumber>1312345</exampleNumber>
+        <possibleLengths national="9" localOnly="6,7"/>
+        <exampleNumber>202012345</exampleNumber>
         <nationalNumberPattern>
           (?:
-            1(?:
-              (?:
-                3\d|
-                9
-              )\d|
-              [4-8]
-            )|
             2(?:
+              02[014]|
               (?:
-                (?:
-                  0(?:
-                    2[014]|
-                    5
-                  )|
-                  (?:
-                    2[0157]|
-                    31|
-                    84|
-                    9
-                  )\d\d|
-                  [56](?:
-                    [14]\d\d|
-                    20
-                  )|
-                  7(?:
-                    [089]|
-                    2[03]|
-                    [35]\d\d
-                  )
-                )\d|
-                4(?:
-                  2\d\d|
-                  8
-                )
+                42|
+                9\d
               )\d|
-              1(?:
-                2|
-                [39]\d{4}
-              )
+              [56]20|
+              72[03]
             )|
             3(?:
-              (?:
-                123|
-                (?:
-                  29\d|
-                  92
-                )\d
-              )\d\d|
-              7(?:
-                [19]|
-                [56]\d
-              )
+              123|
+              92\d
             )|
             5(?:
-              0|
-              1[2-478]|
-              26|
-              [37]2|
-              4(?:
-                2\d{3}|
-                83
-              )|
-              5(?:
-                25\d\d|
-                [78]
-              )|
-              [689]\d
+              42\d|
+              525
             )|
             6(?:
-              (?:
-                [16-8]21|
-                28|
-                52[013]
-              )\d\d|
-              [39]
+              [16-8]21|
+              52[013]
             )|
             8(?:
               [1349]28|
               523
-            )\d\d
-          )\d{3}|
-          (?:
-            4\d\d|
-            9[2-9]
-          )\d{4,5}|
-          (?:
-            (?:
-              2(?:
-                (?:
-                  (?:
-                    0|
-                    8[146]
-                  )\d|
-                  7[1-7]
-                )\d|
-                2(?:
-                  [278]\d|
-                  92
-                )|
-                58(?:
-                  2\d|
-                  3
-                )
-              )|
-              3(?:
-                [26]|
-                9\d{3}
-              )|
-              5(?:
-                4\d|
-                5
-              )\d\d
-            )\d|
-            6(?:
-              (?:
-                (?:
-                  [0-246]|
-                  [78]\d
-                )\d|
-                37
-              )\d|
-              5[2-8]
             )
-          )\d\d|
-          (?:
-            2(?:
-              [569]\d|
-              8[2-57-9]
-            )|
-            3(?:
-              [013-59]\d|
-              8[37]
-            )|
-            6[89]8
-          )\d{3}
+          )\d{5}
         </nationalNumberPattern>
       </fixedLine>
       <mobile>
@@ -32244,7 +31742,9 @@
         <nationalNumberPattern>
           7(?:
             [1278]\d|
-            3[1-9]
+            3[1-9]|
+            51|
+            9[01]
           )\d{6}
         </nationalNumberPattern>
       </mobile>
